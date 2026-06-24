@@ -1,0 +1,61 @@
+{
+  "full_name": "Priya Sharma",
+  "email": "priya.sharma@email.com",
+  "phone": "+91 98765 43210",
+  "location": "Bangalore, India",
+  "linkedin": "linkedin.com/in/priya-sharma-dev",
+  "github": "github.com/priya-sharma-dev",
+  "summary_seed": "I enjoy building full-stack web apps and exploring machine learning. I love turning complex problems into simple, clean solutions.",
+  "target_role": "Software Development Intern",
+  "target_job_description": "We are looking for a motivated intern who can contribute to our web platform, work with REST APIs, and has exposure to Python or JavaScript frameworks.",
+  "education": [
+    {
+      "degree": "B.Tech, Computer Science & Engineering",
+      "institution": "RV College of Engineering, Bangalore",
+      "year": "2022 – 2026",
+      "score": "8.9 CGPA"
+    }
+  ],
+  "skills": [
+    "Python", "JavaScript", "React", "FastAPI", "Node.js",
+    "SQL", "MongoDB", "Git & GitHub", "Machine Learning (basics)", "Streamlit"
+  ],
+  "projects": [
+    {
+      "title": "Smart Expense Tracker",
+      "description": "built a web app that lets users log daily expenses, categorize them automatically using a simple ML classifier, and visualize monthly trends on a dashboard",
+      "tech_stack": ["Python", "FastAPI", "React", "MongoDB", "scikit-learn"],
+      "link": "github.com/priya-sharma-dev/smart-expense-tracker"
+    },
+    {
+      "title": "Campus Event Portal",
+      "description": "created a portal where college students can browse, register, and get reminders for campus events; admins can post and manage events through a dashboard",
+      "tech_stack": ["Node.js", "Express", "PostgreSQL", "React", "JWT Auth"],
+      "link": "github.com/priya-sharma-dev/campus-event-portal"
+    },
+    {
+      "title": "AI Resume & Portfolio Builder",
+      "description": "developed an AI-powered tool that takes student profile data and generates tailored resumes, cover letters, and a portfolio webpage using an LLM backend",
+      "tech_stack": ["Python", "Streamlit", "python-docx", "Jinja2", "Anthropic API"],
+      "link": ""
+    }
+  ],
+  "experience": [
+    {
+      "role": "Web Development Intern",
+      "organization": "TechStartup Pvt Ltd",
+      "duration": "May 2025 – Jul 2025",
+      "description": "worked on the company's customer dashboard, fixed front-end bugs, added a new report export feature, and helped migrate the backend API from REST to GraphQL"
+    }
+  ],
+  "certifications": [
+    "Machine Learning Specialization — Coursera (Andrew Ng)",
+    "React Developer Certificate — Meta (Coursera)",
+    "Python for Everybody — University of Michigan (Coursera)"
+  ],
+  "achievements": [
+    "Winner — Smart India Hackathon 2024 (college-level round)",
+    "Top 10 — CodeChef Starters 2025 (out of 4,200 participants)",
+    "Google Developer Student Clubs — Core Team Member"
+  ]
+}

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priya Sharma — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #15171c;
+    --ink-soft: #20232a;
+    --paper: #f5f3ee;
+    --paper-dim: #d8d4c8;
+    --accent: #ff6b45;
+    --accent-soft: #ffd9c9;
+    --teal: #3fb8af;
+    --line: rgba(245,243,238,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0.18;
+    border-radius: 50%;
+  }
+  .eyebrow {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 7vw, 4.6rem);
+    line-height: 1.04;
+    margin-bottom: 18px;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero .tagline {
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    color: var(--paper-dim);
+    max-width: 540px;
+    margin-bottom: 34px;
+  }
+  .hero .contact-row {
+    display: flex; flex-wrap: wrap; gap: 14px;
+  }
+  .pill {
+    border: 1px solid var(--line);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    color: var(--paper);
+    text-decoration: none;
+    transition: border-color .2s, color .2s;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Section shell ---------- */
+  section { padding: 80px 0; border-top: 1px solid var(--line); }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 38px; }
+  .section-num {
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+    color: var(--accent);
+  }
+  .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+
+  /* ---------- About ---------- */
+  .about p { font-size: 1.08rem; color: var(--paper-dim); max-width: 640px; }
+  .skills-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .skill-tag {
+    background: var(--ink-soft);
+    border: 1px solid var(--line);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--teal);
+  }
+
+  /* ---------- Projects ---------- */
+  .project-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+  .project-card {
+    background: var(--ink-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px;
+    transition: transform .2s, border-color .2s;
+  }
+  .project-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .project-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+  .project-card p { color: var(--paper-dim); margin-bottom: 14px; }
+  .project-card ul { margin: 0 0 14px 20px; color: var(--paper-dim); font-size: 0.95rem; }
+  .project-card ul li { margin-bottom: 4px; }
+  .tech-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tech-chip {
+    font-size: 0.76rem;
+    background: rgba(255,107,69,0.12);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .project-link { font-size: 0.9rem; color: var(--teal); text-decoration: none; font-weight: 600; }
+  .project-link:hover { text-decoration: underline; }
+
+  /* ---------- Experience timeline ---------- */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: "";
+    position: absolute; left: 5px; top: 6px; bottom: 6px;
+    width: 2px; background: var(--line);
+  }
+  .timeline-item { position: relative; margin-bottom: 34px; }
+  .timeline-item::before {
+    content: "";
+    position: absolute; left: -28px; top: 4px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .timeline-item h3 { font-size: 1.15rem; margin-bottom: 2px; }
+  .timeline-item .meta { color: var(--teal); font-size: 0.88rem; margin-bottom: 8px; }
+  .timeline-item ul { margin-left: 20px; color: var(--paper-dim); font-size: 0.95rem; }
+
+  /* ---------- Education / Certs ---------- */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .edu-item { margin-bottom: 18px; }
+  .edu-item h3 { font-size: 1.05rem; }
+  .edu-item .meta { color: var(--paper-dim); font-size: 0.88rem; }
+  .badge-list { list-style: none; }
+  .badge-list li {
+    padding: 10px 0; border-bottom: 1px solid var(--line);
+    font-size: 0.95rem; color: var(--paper-dim);
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 60px 0 50px;
+    text-align: center;
+    color: var(--paper-dim);
+    font-size: 0.88rem;
+  }
+  footer .accent { color: var(--accent); }
+
+  @media (max-width: 700px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="eyebrow">Portfolio</div>
+  <h1>Priya Sharma<br><span class="accent">Software Development Intern | Python, JavaScript</span></h1>
+  <p class="tagline">Software Development Intern — one project at a time.</p>
+  <div class="contact-row">
+    <a class="pill" href="mailto:priya.sharma@email.com">priya.sharma@email.com</a>
+    <span class="pill">+91 98765 43210</span>
+    <a class="pill" href="https://linkedin.com/in/priya-sharma-dev" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="pill" href="https://github.com/priya-sharma-dev" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+
+<section class="about wrap">
+  <div class="section-head"><span class="section-num">01</span><h2>About</h2></div>
+  <p>Priya Sharma with hands-on experience in Python, JavaScript, React, FastAPI, backed by 3 projects. Looking to contribute to Software Development Intern by combining practical project experience with a strong foundation in core concepts. I enjoy building full-stack web apps and exploring machine learning. I love turning complex problems into simple, clean solutions.</p>
+  
+  <div class="skills-row">
+    <span class="skill-tag">Python</span><span class="skill-tag">JavaScript</span><span class="skill-tag">React</span><span class="skill-tag">FastAPI</span><span class="skill-tag">Node.js</span><span class="skill-tag">SQL</span><span class="skill-tag">MongoDB</span><span class="skill-tag">Git &amp; GitHub</span><span class="skill-tag">Machine Learning (basics)</span><span class="skill-tag">Streamlit</span>
+  </div>
+  
+</section>
+
+
+
+<section class="wrap">
+  <div class="section-head"><span class="section-num">02</span><h2>Projects</h2></div>
+  <div class="project-grid">
+    
+    <div class="project-card">
+      <h3>Smart Expense Tracker</h3>
+      
+      <div class="tech-row">
+        <span class="tech-chip">Python</span><span class="tech-chip">FastAPI</span><span class="tech-chip">React</span><span class="tech-chip">MongoDB</span><span class="tech-chip">scikit-learn</span>
+      </div>
+      
+      
+      
+        <ul><li>Built built a web app that lets users log daily expenses, categorize them automatically using a simple ML classifier, and visualize monthly trends on a dashboard.</li><li>Used Python, FastAPI, React, MongoDB, scikit-learn to implement and test the solution.</li></ul>
+      
+      <a class="project-link" href="github.com/priya-sharma-dev/smart-expense-tracker" target="_blank" rel="noopener">View project &rarr;</a>
+    </div>
+    
+    <div class="project-card">
+      <h3>Campus Event Portal</h3>
+      
+      <div class="tech-row">
+        <span class="tech-chip">Node.js</span><span class="tech-chip">Express</span><span class="tech-chip">PostgreSQL</span><span class="tech-chip">React</span><span class="tech-chip">JWT Auth</span>
+      </div>
+      
+      
+      
+        <ul><li>Designed created a portal where college students can browse, register, and get reminders for campus events; admins can post and manage events through a dashboard.</li><li>Used Node.js, Express, PostgreSQL, React, JWT Auth to implement and test the solution.</li></ul>
+      
+      <a class="project-link" href="github.com/priya-sharma-dev/campus-event-portal" target="_blank" rel="noopener">View project &rarr;</a>
+    </div>
+    
+    <div class="project-card">
+      <h3>AI Resume &amp; Portfolio Builder</h3>
+      
+      <div class="tech-row">
+        <span class="tech-chip">Python</span><span class="tech-chip">Streamlit</span><span class="tech-chip">python-docx</span><span class="tech-chip">Jinja2</span><span class="tech-chip">Anthropic API</span>
+      </div>
+      
+      
+      
+        <ul><li>Developed developed an AI-powered tool that takes student profile data and generates tailored resumes, cover letters, and a portfolio webpage using an LLM backend.</li><li>Used Python, Streamlit, python-docx, Jinja2, Anthropic API to implement and test the solution.</li></ul>
+      
+      
+    </div>
+    
+  </div>
+</section>
+
+
+
+<section class="wrap">
+  <div class="section-head"><span class="section-num">03</span><h2>Experience</h2></div>
+  <div class="timeline">
+    
+    <div class="timeline-item">
+      <h3>Web Development Intern — TechStartup Pvt Ltd</h3>
+      <div class="meta">May 2025 – Jul 2025</div>
+      
+      
+      
+        <ul><li>Implemented worked on the company&#39;s customer dashboard, fixed front-end bugs, added a new report export feature, and helped migrate the backend API from REST to GraphQL.</li></ul>
+      
+    </div>
+    
+  </div>
+</section>
+
+
+
+<section class="wrap">
+  <div class="section-head"><span class="section-num">04</span><h2>Education &amp; Credentials</h2></div>
+  <div class="grid-2">
+    <div>
+      
+      <div class="edu-item">
+        <h3>B.Tech, Computer Science &amp; Engineering</h3>
+        <div class="meta">RV College of Engineering, Bangalore &middot; 2022 – 2026 &middot; 8.9 CGPA</div>
+      </div>
+      
+    </div>
+    <div>
+      
+      <ul class="badge-list">
+        <li>Machine Learning Specialization — Coursera (Andrew Ng)</li><li>React Developer Certificate — Meta (Coursera)</li><li>Python for Everybody — University of Michigan (Coursera)</li>
+      </ul>
+      
+      
+      <ul class="badge-list">
+        <li>Winner — Smart India Hackathon 2024 (college-level round)</li><li>Top 10 — CodeChef Starters 2025 (out of 4,200 participants)</li><li>Google Developer Student Clubs — Core Team Member</li>
+      </ul>
+      
+    </div>
+  </div>
+</section>
+
+
+<footer class="wrap">
+  Built with the <span class="accent">AI Resume &amp; Portfolio Builder</span> &middot; Priya Sharma &middot; 2026
+</footer>
+
+</body>
+</html>
